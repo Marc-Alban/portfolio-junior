@@ -24,18 +24,6 @@ class ArticleController extends View
     }
 
     /**
-     * Retourne la liste des articles sur la page blog
-     *
-     * @return void
-     */
-    public function ListesArticlesAction(): void
-    {
-        $listeArticle = $this->articleManager->listePost();
-        $lastArticle = $this->articleManager->lastArticle();
-        $this->renderer('Frontend', 'blog', ['listeArticle' => $listeArticle, 'lastArticle' => $lastArticle]);
-    }
-
-    /**
      * Retourne un article sur la page article cibler par l'id passé en paramètre
      *
      * @return void
