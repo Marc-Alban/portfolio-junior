@@ -8,7 +8,8 @@ use \PDO;
 
 class Database
 {
-    const DSN = 'mysql:host=localhost;dbname=bmfinance;charset=utf8mb4';
+    const HOST = 'localhost';
+    const DATABASE = 'bmfinance';
     const USER = 'root';
     const PASSWORD = '';
     private static $instance = null;
@@ -24,7 +25,8 @@ class Database
     {
         try {
             if (self::$instance === null) {
-                self::$instance = new PDO(self::DSN, self::USER, self::PASSWORD);
+                $pdoOptions[PDO::MYSQL_ATTR_INIT_COMMAND] = "SET NAMES utf8";
+                self::$instance = new PDO('mysql:host=' . self::HOST . ';dbname=' . self::DATABASE, self::USER, self::PASSWORD, $pdoOptions);
             }
             return self::$instance;
         } catch (Exception $e) {
