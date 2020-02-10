@@ -31,7 +31,7 @@ class UserController
         }
         $dataFormUser = null;
         $userData = $this->userManager->dataFormBack($data);
-        if (isset($data['get']['action'])) {
+        if (isset($data['get']['action']) && $data['get']['action'] === 'save') {
             $dataFormUser = $this->userManager->FormUser($data);
         }
         $this->view->renderer('Backend', 'loginUser', ['userData' => $userData, 'dataFormUser' => $dataFormUser]);
