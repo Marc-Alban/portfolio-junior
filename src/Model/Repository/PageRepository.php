@@ -75,7 +75,9 @@ class PageRepository
     public function readPageId(array $data): ?object
     {
         $id = (int) htmlentities(trim($data['get']['id']));
-        $this->pdoStatement = $this->pdo->query("SELECT * FROM page WHERE id=$id");
+        $this->pdoStatement = $this->pdo->prepare("SELECT * FROM page WHERE id = :id");
+        $this->pdoStatement->bindValue(':id', $id, PDO::PARAM_INT);
+        $this->pdoStatement->execute();
         if ($this->pdoStatement) {
             $page = $this->pdoStatement->fetchObject(Page::class);
             if ($page === false) {

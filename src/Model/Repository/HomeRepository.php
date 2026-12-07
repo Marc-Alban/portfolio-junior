@@ -48,7 +48,9 @@ class HomeRepository
      */
     public function readWithId(string $id): ?object
     {
-        $this->pdoStatement = $this->pdo->query("SELECT * FROM graph WHERE id = $id");
+        $this->pdoStatement = $this->pdo->prepare("SELECT * FROM graph WHERE id = :id");
+        $this->pdoStatement->bindValue(':id', (int) $id, PDO::PARAM_INT);
+        $this->pdoStatement->execute();
         if ($this->pdoStatement) {
             $graph = $this->pdoStatement->fetchObject(Graph::class);
             if ($graph === false) {

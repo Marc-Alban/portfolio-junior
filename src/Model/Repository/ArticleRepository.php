@@ -25,7 +25,8 @@ class ArticleRepository
 /************************************GetArticle in BDD************************************************* */
     public function getIdBddArticle(string $id): ?array
     {
-        $this->pdoStatement = $this->pdo->query('SELECT id FROM article WHERE id =' . $id);
+        $this->pdoStatement = $this->pdo->prepare('SELECT id FROM article WHERE id = :id');
+        $this->pdoStatement->bindValue(':id', (int) $id, PDO::PARAM_INT);
         $executeIsOk = $this->pdoStatement->execute();
         if ($executeIsOk) {
             $idBdd = $this->pdoStatement->fetch();
@@ -275,7 +276,9 @@ class ArticleRepository
      */
     public function articleDate($years): array
     {
-        $this->pdoStatement = $this->pdo->query("SELECT * FROM article WHERE YEAR( date ) = $years");
+        $this->pdoStatement = $this->pdo->prepare("SELECT * FROM article WHERE YEAR( date ) = :year");
+        $this->pdoStatement->bindValue(':year', (int) $years, PDO::PARAM_INT);
+        $this->pdoStatement->execute();
         return $this->pdoStatement->fetchAll();
     }
 /************************************End Return Post With Year************************************************* */
