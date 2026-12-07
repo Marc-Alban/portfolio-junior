@@ -1,6 +1,6 @@
 {% extends 'Frontend/layout.html.twig' %}
 {#---------------------------BLOC-TITLE-----------------------------#}
-{% block head %} <title>Page not found</title> {% endblock %}
+{% block head %} <title>Page introuvable</title> {% endblock %}
 {#--------------------------END-BLOC-TITLE-----------------------------#}
 {#---------------------------BLOC-TITLE-PAGE-----------------------------#}
 {% block title %}
@@ -25,8 +25,9 @@ Erreur connexion:
 {% else %}
 <div class="jumbotron jumbotron-fluid">
     <div class="container">
-        <h2 class="display-4">Oops : 404 Not Found </h2>
-        <p class="lead"> Sorry, an error has occured, Requested page not found!</p>
+        <h2 class="display-4">Oups : page introuvable</h2>
+        <p class="lead">La page demandée n'existe pas ou a été déplacée.</p>
+        <a href="?p=home" class="btn btn-red btn-rounded">Retour à l'accueil</a>
     </div>
 </div>
 {% endif %}
