@@ -1,8 +1,27 @@
-version: '3.8'
 services:
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: bmfinance
+      MYSQL_DATABASE: bmfinance
+    volumes:
+      - ./bmfinance-demo.sql:/docker-entrypoint-initdb.d/bmfinance-demo.sql:ro
+      - db-data:/var/lib/mysql
+
   web:
     build: .
     ports:
       - "8080:80"
     volumes:
       - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: bmfinance
+      DB_USER: root
+      DB_PASSWORD: bmfinance
+    depends_on:
+      - db
+    command: bash -c "composer install --no-interaction --no-progress && apache2-foreground"
+
+volumes:
+  db-data:
