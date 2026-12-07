@@ -8,11 +8,6 @@ use \PDO;
 
 class Database
 {
-    const HOST = 'localhost';
-    const DATABASE = 'bmfinance';
-    const USER = 'root';
-    const PASSWORD = '';
-    private static $instance = null;
 /************************************PDO Connexion************************************************* */
     /**
      * Retourne la base de donnée si elle n'existe pas
@@ -25,7 +20,12 @@ class Database
         try {
             if (self::$instance === null) {
                 $pdoOptions[PDO::MYSQL_ATTR_INIT_COMMAND] = "SET NAMES utf8";
-                self::$instance = new PDO('mysql:host=' . self::HOST . ';dbname=' . self::DATABASE . ';', self::USER, self::PASSWORD, $pdoOptions);
+                self::$instance = new PDO(
+                    'mysql:host=' . self::env('DB_HOST', 'localhost') . ';dbname=' . self::env('DB_NAME', 'bmfinance') . ';',
+                    self::env('DB_USER', 'root'),
+                    self::env('DB_PASSWORD', ''),
+                    $pdoOptions
+                );
             }
             return self::$instance;
         } catch (Exception $e) {
@@ -33,5 +33,15 @@ class Database
         }
     }
 
+    /**
+     * Lit une variable d'environnement avec une valeur par défaut
+     */
+    private static function env(string $key, string $default): string
+    {
+        $value = getenv($key);
+        return ($value === false || $value === '') ? $default : $value;
+    }
+
 /************************************End PDO Connexion************************************************* */
+    private static $instance = null;
 }
