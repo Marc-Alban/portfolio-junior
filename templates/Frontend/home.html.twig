@@ -8,6 +8,15 @@ Performance selon les profils de risque:
 {% endblock %}
 {#------------------------END-TITLE-PAGE---------------------------#}
 {% block content %}
+<div class="hero">
+    <h1>BM Finance</h1>
+    <p class="hero-subtitle">Conseil en gestion de patrimoine : suivez nos analyses
+        et la performance des portefeuilles selon votre profil de risque.</p>
+    <a href="?p=listesArticles&pp=1" class="btn btn-red btn-rounded">Découvrir nos
+        articles</a>
+    <a href="?p=contact" class="btn btn-outline-dark btn-rounded">Nous
+        contacter</a>
+</div>
 <div class="row">
     {#-------------------------GRILLE-COLONNE---------------------------#}
     {% for graph in data.graph %}
@@ -19,7 +28,7 @@ Performance selon les profils de risque:
             <div class="view overlay">
                 <img class="card-img-top carImg"
                     src="img/graphique/{{graph.image}}"
-                    alt="Card image cap" title="Cliquer moi">
+                    alt="{{graph.title}}" title="Cliquer moi">
             </div>
             {#------------------------END-CARD-IMAGE---------------------------#}
             {#-------------------------CARD-CONTENT---------------------------#}

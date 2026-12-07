@@ -306,3 +306,116 @@ footer .copyright-footer {
         font-size: 17px;
     }
 }
+/* ***************Design-Polish******************** */
+
+:root {
+    --bm-red: #e30614;
+    --bm-red-dark: #b80510;
+    --bm-dark: #2a2d30;
+    --bm-grey: #6a7174;
+}
+
+/* Typographie et espacements */
+body {
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+}
+
+.card-subtitle, .aside {
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.aside {
+    font-size: 18px;
+}
+
+/* Etats focus visibles (accessibilite clavier) */
+a:focus-visible,
+button:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid rgba(227, 6, 20, 0.45);
+    outline-offset: 2px;
+}
+
+/* Boutons : hover et focus coherents avec la palette */
+.btn-red {
+    background-color: var(--bm-red) !important;
+    color: #fff !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-red:hover,
+.btn-red:focus {
+    background-color: var(--bm-red-dark) !important;
+    color: #fff !important;
+}
+
+/* Cartes : elevation au survol */
+.card {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.cardHome:hover,
+.carImg:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+.card .view.overlay img {
+    transition: filter 0.25s ease;
+}
+
+.cardHome:hover .view.overlay img {
+    filter: brightness(1.05);
+}
+
+/* Hero de la page d'accueil */
+.hero {
+    background: #fff;
+    border-left: 6px solid var(--bm-red);
+    border-radius: 4px;
+    padding: 2.5rem 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.hero h1 {
+    color: var(--bm-dark);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.hero .hero-subtitle {
+    color: var(--bm-grey);
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Footer : liens et reseaux */
+footer a {
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: #ff6b74 !important;
+    text-decoration: none;
+}
+
+footer .btn-floating:hover {
+    background-color: var(--bm-red) !important;
+}
+
+/* Images de liste : recadrage propre */
+.card-img-top {
+    object-fit: cover;
+}
